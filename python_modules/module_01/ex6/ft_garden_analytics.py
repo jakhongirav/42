@@ -100,12 +100,6 @@ class Flower(Plant):
     def bloom(self) -> None:
         self.is_blooming = True
 
-    def grow(self) -> None:
-        super().grow()
-
-    def show_stats(self) -> None:
-        super().show_stats()
-
 
 class Tree(Plant):
     def __init__(
@@ -139,7 +133,7 @@ class Tree(Plant):
         print(f" {self.shade_count} shade")
 
 
-class Seed(Plant):
+class Seed(Flower):
     def __init__(
         self,
         name: str,
@@ -148,34 +142,18 @@ class Seed(Plant):
         color: str,
         growth_rate: float = 1.5,
         is_blooming: bool = False,
-    ):
-        super().__init__(name, height, days, growth_rate)
-        self.is_blooming = is_blooming
-        self._color = color
+    ) -> None:
+        super().__init__(name, height, days, color, growth_rate, is_blooming)
         self.seeds: int = 0
 
     def show(self) -> None:
         super().show()
-        print(f" Color: {self._color}")
-        if self.is_blooming:
-            print(f" {self.name.capitalize()} is blooming beautifully!")
-        else:
-            print(f" {self.name.capitalize()} has not bloomed yet")
         print(f" Seeds: {self.seeds}")
-
-    def bloom(self) -> None:
-        self.is_blooming = True
-
-    def age(self, days: int = 1) -> None:
-        super().age(days)
 
     def grow(self, seed: int = 0, rate: int = 1) -> None:
         self.seeds += seed
-        for i in range(rate):
+        for _ in range(rate):
             super().grow()
-
-    def show_stats(self) -> None:
-        super().show_stats()
 
 
 def display_stats(plant: Plant) -> None:
